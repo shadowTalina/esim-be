@@ -1,238 +1,102 @@
 # eSIM Management Backend
 
-A comprehensive backend system for eSIM management with advanced authentication features.
+This is the backend service for the eSIM Management System, built with Node.js, Express, and TypeScript.
 
 ## Features
 
-### Authentication System
-- **Email Verification**: 6-digit verification codes sent via email
-- **Refresh Token Logic**: Secure token refresh mechanism
-- **JWT Authentication**: Access tokens (15min) and refresh tokens (7 days)
-- **Password Reset**: Email-based password reset functionality
-- **User Registration & Login**: Complete user management
-- **Admin Authentication**: Separate admin login system
-
-### Core Features
-- User management and authentication
+- User authentication and authorization
+- Subscription management
+- Plan management
 - Payment processing with Stripe
-- Plan management and subscriptions
-- Top-up functionality
-- Promo code system
-- Markup management
-- Product management
-- **React Native compatible password reset** (token-based, no URLs)
-- **Contact form system** (complaints, refunds, suggestions)
+- Zendit
 
-## Quick Start
+## Prerequisites
 
-### Prerequisites
-- Node.js >= 18.0.0
+- Node.js >= 20.0.0
 - MongoDB
-- Email service (Gmail, SendGrid, etc.)
+- Stripe Account (for payments)
+- Zendit Account (for topup)
 
-### Environment Variables
-Create a `.env` file with the following variables:
+## Installation
 
-```env
-# Server
-PORT=3333
-NODE_ENV=development
-FRONTEND_URL=http://localhost:3000
-
-# MongoDB
-MONGODB_URI=mongodb://localhost:27017/esim-management
-
-# JWT
-JWT_SECRET=your-super-secret-jwt-key
-JWT_REFRESH_SECRET=your-super-secret-refresh-key
-
-# Email Configuration
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=465
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASS=your-app-password
-
-# Stripe
-STRIPE_SECRET_KEY=your-stripe-secret-key
-STRIPE_WEBHOOK_SECRET=your-stripe-webhook-secret
-
-# Other services
-ZENDIT_API_KEY=your-zendit-api-key
-UQUID_API_KEY=your-uquid-api-key
-UQUID_SECRET_KEY=your-uquid-secret-key
+1. Clone the repository:
+```bash
+git clone https://github.com/your-username/esim-management.git
+cd esim-management/backend
 ```
 
-### Installation
-
+2. Install dependencies:
 ```bash
-# Install dependencies
 npm install
+```
 
-# Start development server
+3. Create environment file:
+```bash
+cp .env.example .env
+```
+
+4. Update environment variables in `.env` file with your configuration.
+
+## Development
+
+Start the development server:
+```bash
 npm run dev
+```
 
-# Start production server
+## Building
+
+Build the project:
+```bash
+npm run build
+```
+
+## Running
+
+Start the production server:
+```bash
 npm start
+```
+
+## Linting
+
+Run linter:
+```bash
+npm run lint
+```
+
+Fix linting issues:
+```bash
+npm run lint:fix
 ```
 
 ## API Documentation
 
-### Authentication Endpoints
-
-#### Register User
-```http
-POST /api/auth/register
-Content-Type: application/json
-
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "phone": "+1234567890",
-  "password": "SecurePass123!",
-  "confirmPassword": "SecurePass123!"
-}
-```
-
-#### Login User
-```http
-POST /api/auth/login
-Content-Type: application/json
-
-{
-  "phone": "+1234567890",
-  "password": "SecurePass123!"
-}
-```
-
-#### Verify Email
-```http
-POST /api/auth/verify-email
-Content-Type: application/json
-
-{
-  "email": "john@example.com",
-  "verificationCode": "123456"
-}
-```
-
-#### Resend Verification Code
-```http
-POST /api/auth/resend-verification
-Content-Type: application/json
-
-{
-  "email": "john@example.com"
-}
-```
-
-#### Refresh Token
-```http
-POST /api/auth/refresh-token
-Content-Type: application/json
-
-{
-  "refreshToken": "your-refresh-token"
-}
-```
-
-#### Logout
-```http
-POST /api/auth/logout
-Authorization: Bearer your-access-token
-```
-
-For complete API documentation, see [AUTH_API_DOCUMENTATION.md](./AUTH_API_DOCUMENTATION.md)
-
-## Testing
-
-Run the authentication test:
-
-```bash
-# Install axios for testing
-npm install axios --save-dev
-
-# Run the test
-node test_auth.js
-```
+The API documentation is available at `https://documenter.getpostman.com/view/10051495/2sB34cqNmx`
 
 ## Project Structure
 
 ```
-esim-management-backend/
-├── app.js                 # Main application file
-├── config.js             # Configuration settings
-├── controllers/          # Route controllers
-│   ├── authController.js # Authentication logic
-│   └── ...
-├── middleware/           # Custom middleware
-│   ├── authMiddleware.js # JWT authentication
-│   └── ...
-├── models/              # Database models
-│   ├── User.js         # User model with verification
-│   └── ...
-├── routes/              # API routes
-│   ├── authRoutes.js   # Authentication routes
-│   └── ...
-├── services/            # Business logic
-├── utils/              # Utility functions
-│   ├── email.js        # Email functionality
-│   └── ...
-├── validations/        # Request validation
-└── scripts/           # Database seeding
+src/
+├── config/         # Configuration files
+├── controllers/    # Route controllers
+├── middleware/     # Custom middleware
+├── models/         # Mongoose models
+├── routes/         # API routes
+├── services/       # Business logic
+├── utils/          # Utility functions
+├── validations/    # Request validations
+├── app.ts          # Express app
 ```
 
-## Security Features
+## Contributing
 
-- **Password Requirements**: Minimum 8 characters with complexity
-- **Token Security**: Short-lived access tokens with refresh mechanism
-- **Email Verification**: 6-digit codes with 10-minute expiration
-- **Rate Limiting**: 500 requests per 15 minutes per IP
-- **Input Validation**: Comprehensive request validation
-- **Error Handling**: Secure error responses
-
-## Email Configuration
-
-The system uses Nodemailer for email functionality. Configure your email service in the environment variables:
-
-### Gmail Example
-```env
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=465
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASS=your-app-password
-```
-
-### SendGrid Example
-```env
-EMAIL_HOST=smtp.sendgrid.net
-EMAIL_PORT=587
-EMAIL_USER=apikey
-EMAIL_PASS=your-sendgrid-api-key
-```
-
-## Database Seeding
-
-```bash
-# Seed admin user
-npm run seed:admin
-
-# Seed markups
-npm run seed:markups
-
-# Seed promo codes
-npm run seed:promocodes
-```
-
-## Development
-
-```bash
-# Lint code
-npm run lint
-
-# Fix linting issues
-npm run lint:fix
-```
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## License
 
-ISC 
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details. 
